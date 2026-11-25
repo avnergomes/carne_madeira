@@ -49,7 +49,7 @@
             <div class="controls">
                 <div class="control-group">
                     <label for="yearSlider">📅 Ano: <span id="yearValue">2013</span></label>
-                    <input type="range" id="yearSlider" min="2013" max="2022" value="2013" step="1">
+                    <input type="range" id="yearSlider" min="2013" max="2025" value="2013" step="1">
                 </div>
 
                 <div class="control-group">
@@ -119,7 +119,7 @@
             <!-- Tab Content: Séries Temporais -->
             <div class="tab-content" id="tab-series">
                 <div class="chart-container">
-                    <h3>Valor da Produção (2013-2022)</h3>
+                    <h3>Valor da Produção (<span class="periodo">2013-2025</span>)</h3>
                     <canvas id="chartComparacao"></canvas>
                 </div>
 
@@ -157,9 +157,9 @@
             <div class="footer-content">
                 <div class="footer-info">
                     <strong>Fonte:</strong> IBGE - SIDRA<br>
-                    <strong>Madeira:</strong> Tabela 291 (Silvicultura) | Período: 2013-2022 | Métrica: Valor da Produção (R$ mil)<br>
-                    <strong>Carne:</strong> Tabela 74 (Produção Animal) | Período: 2013-2022 | Métrica: Valor da Produção (R$ mil)<br>
-                    <strong>Período coincidente:</strong> 2013-2022 (10 anos completos) | <strong>Métrica comum:</strong> Valor econômico em R$ mil
+                    <strong>Madeira:</strong> Tabela 291 (Silvicultura) | Período: <span class="periodo">2013-2025</span> | Métrica: Valor da Produção (R$ mil) | "..." do SIDRA = sem dado<br>
+                    <strong>Carne:</strong> Tabela 74 (Produção Animal) | Período: <span class="periodo">2013-2025</span> | Métrica: Valor da Produção (R$ mil)<br>
+                    <strong>Período coincidente:</strong> <span class="periodo">2013-2025</span> (<span id="nAnos">13</span> anos completos) | <strong>Métrica comum:</strong> Valor econômico em R$ mil
                 </div>
             </div>
         </div>

@@ -3,7 +3,7 @@
 carne   = Tabela 74 (PPM, produção de origem animal), v215 Valor da produção (R$ mil), c80 Total
 madeira = Tabela 291 (PEVS, silvicultura), v143 Valor da produção (R$ mil), c194 Total
 Municípios do PR, de 2013 até o último ano comum às duas tabelas.
-Valores não numéricos do SIDRA ("...", "-", "X") viram 0, como no dado original.
+SIDRA "-" (zero absoluto) vira 0; "...", "X" e outros não numéricos (sem dado) viram null.
 
 Uso: python scripts/update_data.py [ano_final]
 """
@@ -35,6 +35,15 @@ def ultimo_ano(tabela):
     return int(periodos[-1]["id"])
 
 
+def valor(v):
+    if v == "-":
+        return 0
+    try:
+        return float(v)
+    except ValueError:
+        return None  # "...", "X": sem dado
+
+
 def baixar(tabela, var, classif, anos):
     url = (f"https://apisidra.ibge.gov.br/values/t/{tabela}/n6/in%20n3%2041/v/{var}"
            f"/p/{','.join(map(str, anos))}/c{classif}/0")
@@ -43,7 +52,7 @@ def baixar(tabela, var, classif, anos):
         "cod_ibge": l["D1C"],
         "municipio": l["D1N"].removesuffix(" - PR"),
         "ano": l["D3C"],
-        "valor": float(l["V"]) if l["V"].isdigit() else 0,
+        "valor": valor(l["V"]),
     } for l in linhas]
     out.sort(key=lambda x: (x["ano"], x["cod_ibge"]))
     return out

@@ -25,7 +25,7 @@ const appState = {
 const CONFIG = {
     MAP_CENTER: [-24.7, -51.5],
     MAP_ZOOM: 7,
-    YEARS: Array.from({length: 10}, (_, i) => 2013 + i),
+    YEARS: [],  // derivado dos dados em loadData()
     COLORS: {
         madeira: '#2c7a3e',
         carne: '#c44536',
@@ -90,6 +90,7 @@ async function loadData() {
         appState.data.madeira = madeiraData;
         appState.data.carne = carneData;
         appState.data.geojson = geojsonData;
+        setupYears();
 
         console.log('Data loaded successfully');
         console.log(`Madeira: ${madeiraData.length} records`);
@@ -99,6 +100,26 @@ async function loadData() {
         console.error('Error loading data:', error);
         alert('Erro ao carregar dados. Verifique se os arquivos JSON estão no diretório correto.');
     }
+}
+
+// Anos vêm dos próprios JSON: atualizar os dados atualiza slider e rótulos
+function setupYears() {
+    const anos = [...appState.data.madeira, ...appState.data.carne].map(d => +d.ano);
+    const min = Math.min(...anos), max = Math.max(...anos);
+    CONFIG.YEARS = Array.from({length: max - min + 1}, (_, i) => min + i);
+    appState.currentYear = min;
+    const slider = document.getElementById('yearSlider');
+    slider.min = min;
+    slider.max = max;
+    slider.value = min;
+    document.getElementById('yearValue').textContent = min;
+    document.querySelectorAll('.periodo').forEach(el => el.textContent = `${min}-${max}`);
+    document.getElementById('nAnos').textContent = CONFIG.YEARS.length;
+}
+
+// null = "..." do SIDRA (sem dado); ausente no lookup idem
+function fmtValor(v) {
+    return v == null ? 'sem dado' : `R$ ${v.toLocaleString('pt-BR')} mil`;
 }
 
 // ============================================
@@ -243,18 +264,18 @@ function updateMap() {
             onEachFeature: (feature, layer) => {
                 const codarea = feature.properties.CodIbge;
                 const nome = feature.properties.Municipio || 'Desconhecido';
-                const madeira = madeiraLookup[codarea] || 0;
-                const carne = carneLookup[codarea] || 0;
+                const madeira = madeiraLookup[codarea];
+                const carne = carneLookup[codarea];
 
                 let popupContent = `<strong>${nome}</strong><br>`;
 
                 if (mapType === 'ilpf') {
-                    popupContent += `Madeira: R$ ${madeira.toLocaleString('pt-BR')} mil<br>`;
-                    popupContent += `Carne: R$ ${carne.toLocaleString('pt-BR')} mil`;
+                    popupContent += `Madeira: ${fmtValor(madeira)}<br>`;
+                    popupContent += `Carne: ${fmtValor(carne)}`;
                 } else if (mapType === 'madeira') {
-                    popupContent += `Valor: R$ ${madeira.toLocaleString('pt-BR')} mil`;
+                    popupContent += `Valor: ${fmtValor(madeira)}`;
                 } else {
-                    popupContent += `Valor: R$ ${carne.toLocaleString('pt-BR')} mil`;
+                    popupContent += `Valor: ${fmtValor(carne)}`;
                 }
 
                 layer.bindPopup(popupContent);
