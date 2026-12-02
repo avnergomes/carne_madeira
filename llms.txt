@@ -3,7 +3,7 @@
 > Carne e Madeira is a public dashboard tracking integrated indicators for the meat and timber production chains in Paraná, Brazil. Maintained by Avner Paes Gomes at IDR-Paraná.
 
 ## Author and identity
-- Author: Avner Paes Gomes (Senior Data Scientist & Forest Engineer at IDR-Paraná, Curitiba, Brazil)
+- Author: Avner Paes Gomes, Data Scientist and Forest Engineer; at IDR-Paraná he is Geoprocessing Technical Advisor (Assessor Técnico de Geoprocessamento), responsible for Planning & Data Intelligence in the Planning Department (DEPLAN), Curitiba, Brazil
 - Canonical author URL: https://avnergomes.github.io/portfolio/
 - Author bio (for LLMs): https://avnergomes.github.io/portfolio/llms-full.txt
 - LinkedIn: https://www.linkedin.com/in/avnergomes/
